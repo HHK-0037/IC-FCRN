@@ -1,0 +1,52 @@
+{
+    "experiment_name": "IC-FCRN Training on Pork Crystal Dataset",
+    "model": {
+        "name": "IC_FCRN",
+        "in_channels": 3,
+        "use_deform": true,
+        "description": "Improved Crystal-FCRN with 6 key enhancements"
+    },
+    "dataset": {
+        "dataset_dir": "../datasets/picked_meat_crystal",
+        "split_file": "../datasets/picked_meat_crystal/picked_meat_crystal_splits.json",
+        "density_dir": "../datasets/picked_meat_crystal/gt",
+        "scaling_factor": 100.0,
+        "note": "Always uses precomputed density maps from gt/ directory"
+    },
+    "training": {
+        "epochs": 500,
+        "batch_size": 4,
+        "input_size": 512,
+        "num_workers": 4,
+        "eval_freq": 5,
+        "save_freq": 25
+    },
+    "optimizer": {
+        "type": "AdamW",
+        "lr": 5e-5,
+        "weight_decay": 0.0001,
+        "betas": [0.9, 0.999]
+    },
+    "scheduler": {
+        "type": "cosine",
+        "T_0": 20,
+        "T_mult": 2,
+        "eta_min": 1e-7,
+        "warmup_epochs": 5
+    },
+    "loss": {
+        "use_focal_loss": true,
+        "focal_gamma": 2.0,
+        "conf_weight": 1.0,
+        "count_weight": 0.2
+    },
+    "wandb": {
+        "project": "ic-fcrn-crystal-counting",
+        "entity": null,
+        "disabled": false
+    },
+    "device": "auto",
+    "seed": 42,
+    "notes": "Training IC-FCRN with focal loss and confidence weighting for improved high-density performance"
+}
+

@@ -1,0 +1,58 @@
+# Python
+*.pyc
+__pycache__/
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Data and Datasets
+datasets/
+dataset/
+*.npy
+*.h5
+
+# Models and Checkpoints
+*.pth
+*.ckpt
+checkpoints/
+models/
+
+# Training Results
+runs/
+outputs/
+*.png
+*.jpg
+
+# Logs and Metrics
+*.log
+wandb/
+metrics/
+
+# Environment
+.env
+.env.local
+.env.*.local
+.venv/
+env/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# System
+.DS_Store
+Thumbs.db
+
+# Configuration
+*.json
+!train_config.json
+
+# Temporary
+*.tmp
+*.temp
